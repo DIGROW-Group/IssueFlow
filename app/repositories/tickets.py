@@ -3,8 +3,17 @@
 from sqlite3 import Connection, Row
 
 
+def _escape_like(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def list_tickets(
-    conn: Connection, *, status: str | None, limit: int, offset: int
+    conn: Connection,
+    *,
+    status: str | None,
+    search: str | None = None,
+    limit: int,
+    offset: int,
 ) -> tuple[list[Row], int]:
     clauses: list[str] = []
     params: list[object] = []
@@ -14,6 +23,11 @@ def list_tickets(
     else:
         clauses.append("status = ?")
         params.append(status)
+
+    if search:
+        # SQLite LIKE is case-insensitive for ASCII characters.
+        clauses.append("title LIKE ? ESCAPE '\\'")
+        params.append(f"%{_escape_like(search)}%")
 
     where = " WHERE " + " AND ".join(clauses)
     total = conn.execute(f"SELECT COUNT(*) FROM tickets{where}", params).fetchone()[0]

@@ -17,7 +17,14 @@ def _to_ticket(row: Row) -> dict:
     return ticket
 
 
-def list_tickets(conn: Connection, *, page: int, page_size: int, status: str | None) -> dict:
+def list_tickets(
+    conn: Connection,
+    *,
+    page: int,
+    page_size: int,
+    status: str | None,
+    search: str | None = None,
+) -> dict:
     if page < 1 or not 1 <= page_size <= MAX_PAGE_SIZE:
         raise ApiError(
             422,
@@ -32,7 +39,11 @@ def list_tickets(conn: Connection, *, page: int, page_size: int, status: str | N
         )
 
     rows, total = repository.list_tickets(
-        conn, status=status, limit=page_size, offset=(page - 1) * page_size
+        conn,
+        status=status,
+        search=search.strip() if search else None,
+        limit=page_size,
+        offset=(page - 1) * page_size,
     )
     return {
         "items": [_to_ticket(row) for row in rows],
