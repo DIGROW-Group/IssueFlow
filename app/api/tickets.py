@@ -19,8 +19,11 @@ def list_tickets(
     page_size: int = 10,
     status: str | None = None,
     q: str | None = None,
+    assignee: str | None = None,
 ) -> dict:
-    return service.list_tickets(conn, page=page, page_size=page_size, status=status, search=q)
+    return service.list_tickets(
+        conn, page=page, page_size=page_size, status=status, search=q, assignee=assignee
+    )
 
 
 @router.get("/{ticket_id}", response_model=Ticket)

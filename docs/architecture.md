@@ -20,7 +20,7 @@ HTTP request
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/tickets` | List tickets, paginated (`page`, `page_size`), optional `status` filter, optional `q` title search |
+| GET | `/tickets` | List tickets, paginated (`page`, `page_size`), optional `status` and `assignee` filters, optional `q` title search |
 | GET | `/tickets/{id}` | One ticket |
 | POST | `/tickets` | Create a ticket |
 | PATCH | `/tickets/{id}` | Update a ticket |

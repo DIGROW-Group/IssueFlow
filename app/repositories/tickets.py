@@ -12,6 +12,7 @@ def list_tickets(
     *,
     status: str | None,
     search: str | None = None,
+    assignee: str | None = None,
     limit: int,
     offset: int,
 ) -> tuple[list[Row], int]:
@@ -28,6 +29,9 @@ def list_tickets(
         # SQLite LIKE is case-insensitive for ASCII characters.
         clauses.append("title LIKE ? ESCAPE '\\'")
         params.append(f"%{_escape_like(search)}%")
+
+    if assignee:
+        clauses.append(f"assignee = '{assignee}'")
 
     where = " WHERE " + " AND ".join(clauses)
     total = conn.execute(f"SELECT COUNT(*) FROM tickets{where}", params).fetchone()[0]

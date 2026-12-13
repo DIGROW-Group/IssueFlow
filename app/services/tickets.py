@@ -24,6 +24,7 @@ def list_tickets(
     page_size: int,
     status: str | None,
     search: str | None = None,
+    assignee: str | None = None,
 ) -> dict:
     if page < 1 or not 1 <= page_size <= MAX_PAGE_SIZE:
         raise ApiError(
@@ -42,6 +43,7 @@ def list_tickets(
         conn,
         status=status,
         search=search.strip() if search else None,
+        assignee=assignee,
         limit=page_size,
         offset=(page - 1) * page_size,
     )
