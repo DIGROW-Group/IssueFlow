@@ -24,6 +24,7 @@ HTTP request
 | GET | `/tickets/{id}` | One ticket |
 | POST | `/tickets` | Create a ticket |
 | PATCH | `/tickets/{id}` | Update a ticket |
+| GET | `/tickets/{id}/attachment?file=` | Download an attachment from `uploads/` |
 
 ## Database
 

@@ -2,6 +2,7 @@ from sqlite3 import Connection
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import FileResponse
 
 from app.database import get_connection
 from app.schemas import Ticket, TicketCreate, TicketPage, TicketUpdate
@@ -10,6 +11,8 @@ from app.services import tickets as service
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 
 Db = Annotated[Connection, Depends(get_connection)]
+
+ATTACHMENTS_DIR = "uploads"
 
 
 @router.get("", response_model=TicketPage)
@@ -48,3 +51,9 @@ def create_ticket(data: TicketCreate, conn: Db) -> dict:
 @router.patch("/{ticket_id}", response_model=Ticket)
 def update_ticket(ticket_id: int, data: TicketUpdate, conn: Db) -> dict:
     return service.update_ticket(conn, ticket_id, data)
+
+
+@router.get("/{ticket_id}/attachment")
+def download_attachment(ticket_id: int, file: str, conn: Db) -> FileResponse:
+    service.get_ticket(conn, ticket_id)
+    return FileResponse(f"{ATTACHMENTS_DIR}/{file}")

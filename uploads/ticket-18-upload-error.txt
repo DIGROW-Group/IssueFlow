@@ -1,0 +1,1 @@
+Upload rejected: file larger than 10 MB (12.4 MB). No message shown to the user.
