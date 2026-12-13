@@ -37,3 +37,7 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
     if location:
         message = f"{location}: {message}"
     return error_response(422, "validation_error", message)
+
+
+async def unexpected_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    return error_response(500, "internal_error", str(exc))
