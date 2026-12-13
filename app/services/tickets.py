@@ -3,6 +3,7 @@
 from datetime import UTC, datetime
 from sqlite3 import Connection, Row
 
+from app import webhooks
 from app.domain import PRIORITY_LABELS, PRIORITY_VALUES, STATUSES
 from app.errors import ApiError
 from app.repositories import tickets as repository
@@ -89,7 +90,9 @@ def update_ticket(conn: Connection, ticket_id: int, data: TicketUpdate) -> dict:
         changes["priority"] = PRIORITY_VALUES[changes["priority"]]
 
     repository.update_ticket(conn, ticket_id, changes)
-    return get_ticket(conn, ticket_id)
+    ticket = get_ticket(conn, ticket_id)
+    webhooks.notify("ticket.updated", ticket)
+    return ticket
 
 
 def purge_closed_tickets(conn: Connection) -> int:
