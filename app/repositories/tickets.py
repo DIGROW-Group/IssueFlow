@@ -13,6 +13,8 @@ def list_tickets(
     status: str | None,
     search: str | None = None,
     assignee: str | None = None,
+    sort: str = "id",
+    order: str = "asc",
     limit: int,
     offset: int,
 ) -> tuple[list[Row], int]:
@@ -36,7 +38,7 @@ def list_tickets(
     where = " WHERE " + " AND ".join(clauses)
     total = conn.execute(f"SELECT COUNT(*) FROM tickets{where}", params).fetchone()[0]
     rows = conn.execute(
-        f"SELECT * FROM tickets{where} ORDER BY id LIMIT ? OFFSET ?",
+        f"SELECT * FROM tickets{where} ORDER BY {sort} {order} LIMIT ? OFFSET ?",
         [*params, limit, offset],
     ).fetchall()
     return rows, total

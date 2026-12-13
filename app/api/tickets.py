@@ -20,9 +20,18 @@ def list_tickets(
     status: str | None = None,
     q: str | None = None,
     assignee: str | None = None,
+    sort: str = "id",
+    order: str = "asc",
 ) -> dict:
     return service.list_tickets(
-        conn, page=page, page_size=page_size, status=status, search=q, assignee=assignee
+        conn,
+        page=page,
+        page_size=page_size,
+        status=status,
+        search=q,
+        assignee=assignee,
+        sort=sort,
+        order=order,
     )
 
 
