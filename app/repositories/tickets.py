@@ -79,3 +79,9 @@ def update_ticket(conn: Connection, ticket_id: int, changes: dict[str, object]) 
         [*(changes[column] for column in columns), ticket_id],
     )
     conn.commit()
+
+
+def delete_closed_tickets(conn: Connection) -> int:
+    cursor = conn.execute("DELETE FROM tickets WHERE status = 'closed'")
+    conn.commit()
+    return cursor.rowcount

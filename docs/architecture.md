@@ -25,6 +25,7 @@ HTTP request
 | POST | `/tickets` | Create a ticket |
 | PATCH | `/tickets/{id}` | Update a ticket |
 | GET | `/tickets/{id}/attachment?file=` | Download an attachment from `uploads/` |
+| DELETE | `/admin/closed-tickets` | Delete every closed ticket (header `X-Admin-Token`) |
 
 ## Database
 

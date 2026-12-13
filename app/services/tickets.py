@@ -90,3 +90,7 @@ def update_ticket(conn: Connection, ticket_id: int, data: TicketUpdate) -> dict:
 
     repository.update_ticket(conn, ticket_id, changes)
     return get_ticket(conn, ticket_id)
+
+
+def purge_closed_tickets(conn: Connection) -> int:
+    return repository.delete_closed_tickets(conn)

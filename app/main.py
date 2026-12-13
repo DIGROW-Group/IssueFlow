@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 
+from app.api.admin import router as admin_router
 from app.api.tickets import router as tickets_router
 from app.database import init_db
 from app.errors import ApiError, api_error_handler, validation_error_handler
@@ -21,6 +22,7 @@ def create_app() -> FastAPI:
     app.add_exception_handler(ApiError, api_error_handler)
     app.add_exception_handler(RequestValidationError, validation_error_handler)
     app.include_router(tickets_router)
+    app.include_router(admin_router)
     app.include_router(tickets_v0_router)  # still called by older clients
     return app
 
